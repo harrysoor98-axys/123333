@@ -1,0 +1,1374 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXYS – Insurance Renewal Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Mulish:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --white: #FFFFFF;
+  --off-white: #F7F7F5;
+  --gray-50: #F2F2F0;
+  --gray-100: #E8E8E5;
+  --gray-200: #D4D4CF;
+  --gray-400: #9C9C96;
+  --gray-600: #5C5C58;
+  --gray-800: #2A2A27;
+  --black: #141412;
+  --blue: #1A56DB;
+  --blue-light: #EEF3FE;
+  --blue-mid: #DBEAFE;
+  --accent: #C84B1A;
+  --border: #E2E2DE;
+  --shadow: 0 1px 3px rgba(0,0,0,0.06), 0 4px 16px rgba(0,0,0,0.04);
+  --shadow-md: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--white);
+  color: var(--black);
+  font-family: 'Mulish', sans-serif;
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* ── SCREENS ── */
+.screen { display: none; min-height: 100vh; }
+.screen.active { display: flex; flex-direction: column; }
+
+/* ── NAV ── */
+nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 60px;
+  background: rgba(255,255,255,0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  color: var(--black);
+  cursor: pointer;
+  text-transform: uppercase;
+}
+.nav-logo span { color: var(--blue); }
+
+.nav-btn {
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  padding: 10px 28px;
+  font-family: 'Mulish', sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+.nav-btn:hover { background: var(--blue); }
+
+/* ══════════════════════════════
+   LANDING SCREEN
+══════════════════════════════ */
+#screen-landing {
+  background: var(--white);
+}
+
+.hero {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  padding: 160px 60px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 28px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.1s forwards;
+}
+.hero-tag::before {
+  content: '';
+  width: 24px; height: 1px;
+  background: var(--blue);
+}
+
+h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(52px, 6.5vw, 92px);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--black);
+  margin-bottom: 32px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.2s forwards;
+}
+h1 strong { font-weight: 600; }
+h1 em { font-style: italic; color: var(--blue); }
+
+.hero-sub {
+  font-size: 17px;
+  font-weight: 300;
+  color: var(--gray-600);
+  max-width: 520px;
+  line-height: 1.75;
+  margin-bottom: 48px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.35s forwards;
+}
+.hero-sub strong { color: var(--black); font-weight: 500; }
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.5s forwards;
+}
+
+.btn-dark {
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  padding: 15px 36px;
+  font-family: 'Mulish', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s;
+  text-decoration: none;
+}
+.btn-dark:hover { background: var(--blue); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+
+.btn-outline {
+  background: transparent;
+  color: var(--gray-600);
+  border: none;
+  font-family: 'Mulish', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 0.2s;
+  padding: 0;
+}
+.btn-outline:hover { color: var(--black); }
+
+.hero-divider {
+  margin: 72px 0 0;
+  border: none;
+  border-top: 1px solid var(--border);
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.65s forwards;
+}
+
+.hero-stats {
+  display: flex;
+  gap: 60px;
+  padding: 40px 0 80px;
+  opacity: 0;
+  animation: fadeUp 0.7s ease 0.75s forwards;
+}
+
+.stat-val {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 44px;
+  font-weight: 500;
+  color: var(--black);
+  line-height: 1;
+}
+.stat-val sup { font-size: 20px; vertical-align: super; color: var(--blue); }
+.stat-lbl {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  margin-top: 6px;
+}
+
+/* pain section */
+.pain-section {
+  background: var(--off-white);
+  border-top: 1px solid var(--border);
+  padding: 100px 60px;
+}
+
+.pain-inner { max-width: 1200px; margin: 0 auto; }
+
+.section-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+
+.section-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 400;
+  line-height: 1.1;
+  margin-bottom: 60px;
+  color: var(--black);
+}
+
+.pain-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1px;
+  background: var(--border);
+  border: 1px solid var(--border);
+}
+
+.pain-card {
+  background: var(--white);
+  padding: 48px 36px;
+  transition: background 0.2s;
+}
+.pain-card:hover { background: var(--blue-light); }
+
+.pain-n {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 56px;
+  font-weight: 300;
+  color: var(--gray-100);
+  line-height: 1;
+  margin-bottom: 20px;
+}
+
+.pain-t {
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--black);
+  margin-bottom: 12px;
+  line-height: 1.4;
+}
+
+.pain-b {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--gray-600);
+  line-height: 1.7;
+}
+
+/* how section */
+.how-section {
+  padding: 100px 60px;
+  border-top: 1px solid var(--border);
+}
+.how-inner { max-width: 1200px; margin: 0 auto; }
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  margin-top: 60px;
+}
+
+.step { position: relative; }
+
+.step-line {
+  width: 32px; height: 1px;
+  background: var(--blue);
+  margin-bottom: 20px;
+}
+
+.step-n {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 14px;
+}
+
+.step-t {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--black);
+  margin-bottom: 12px;
+  line-height: 1.3;
+}
+
+.step-b {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--gray-600);
+  line-height: 1.7;
+}
+
+/* bottom CTA */
+.cta-section {
+  background: var(--black);
+  padding: 100px 60px;
+  border-top: 1px solid var(--border);
+}
+.cta-inner { max-width: 1200px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 60px; flex-wrap: wrap; }
+
+.cta-left {}
+.cta-eyebrow { font-size: 11px; font-weight: 700; letter-spacing: 2.5px; text-transform: uppercase; color: var(--blue); margin-bottom: 16px; }
+.cta-heading {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(36px, 4vw, 56px);
+  font-weight: 300;
+  color: var(--white);
+  line-height: 1.1;
+}
+.cta-heading strong { font-weight: 600; }
+
+.cta-right {}
+.cta-perks { list-style: none; margin-bottom: 36px; }
+.cta-perks li {
+  font-size: 13px;
+  font-weight: 300;
+  color: rgba(255,255,255,0.6);
+  padding: 8px 0;
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cta-perks li::before { content: '—'; color: var(--blue); font-weight: 400; }
+
+.btn-white {
+  background: var(--white);
+  color: var(--black);
+  border: none;
+  padding: 15px 36px;
+  font-family: 'Mulish', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s;
+}
+.btn-white:hover { background: var(--blue); color: var(--white); transform: translateY(-1px); }
+
+footer {
+  padding: 32px 60px;
+  border-top: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--white);
+}
+.footer-logo { font-family: 'Cormorant Garamond', serif; font-size: 20px; font-weight: 600; letter-spacing: 4px; color: var(--gray-400); text-transform: uppercase; }
+.footer-copy { font-size: 11px; color: var(--gray-400); letter-spacing: 0.3px; }
+
+/* ══════════════════════════════
+   ROUTING SCREEN
+══════════════════════════════ */
+#screen-routing {
+  background: var(--off-white);
+  align-items: center;
+  justify-content: center;
+  padding: 80px 40px;
+}
+
+.routing-wrap {
+  width: 100%;
+  max-width: 760px;
+  text-align: center;
+}
+
+.routing-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 20px;
+  opacity: 0;
+  animation: fadeUp 0.5s ease 0.1s forwards;
+}
+
+.routing-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(38px, 5vw, 60px);
+  font-weight: 400;
+  color: var(--black);
+  line-height: 1.1;
+  margin-bottom: 12px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.2s forwards;
+}
+
+.routing-sub {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--gray-600);
+  margin-bottom: 56px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.3s forwards;
+}
+
+.routing-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 36px;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.4s forwards;
+}
+
+.routing-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  padding: 44px 36px;
+  cursor: pointer;
+  text-align: left;
+  transition: all 0.25s;
+  position: relative;
+}
+.routing-card:hover {
+  border-color: var(--blue);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-3px);
+}
+.routing-card:hover .rc-arrow { color: var(--blue); transform: translateX(4px); }
+
+.rc-icon { font-size: 28px; margin-bottom: 20px; display: block; }
+
+.rc-num {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 8px;
+}
+
+.rc-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 26px;
+  font-weight: 500;
+  color: var(--black);
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.rc-body {
+  font-size: 13px;
+  font-weight: 300;
+  color: var(--gray-600);
+  line-height: 1.6;
+  margin-bottom: 24px;
+}
+
+.rc-arrow {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--gray-400);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: all 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.back-link {
+  font-size: 12px;
+  color: var(--gray-400);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Mulish', sans-serif;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+  opacity: 0;
+  animation: fadeUp 0.6s ease 0.55s forwards;
+}
+.back-link:hover { color: var(--black); }
+
+/* ══════════════════════════════
+   SURVEY ENGINE
+══════════════════════════════ */
+#screen-survey {
+  background: var(--white);
+  flex-direction: column;
+}
+
+.survey-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  background: rgba(255,255,255,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+  padding: 0 60px;
+}
+
+.survey-nav-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 64px;
+}
+
+.snav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--black);
+}
+.snav-logo span { color: var(--blue); }
+
+.snav-progress-wrap { flex: 1; max-width: 300px; margin: 0 40px; }
+.snav-progress-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  margin-bottom: 6px;
+  text-align: right;
+}
+.snav-progress-bar {
+  height: 2px;
+  background: var(--gray-100);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.snav-progress-fill {
+  height: 100%;
+  background: var(--blue);
+  border-radius: 2px;
+  transition: width 0.4s ease;
+}
+
+.snav-exit {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-400);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Mulish', sans-serif;
+  letter-spacing: 0.5px;
+  transition: color 0.2s;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.snav-exit:hover { color: var(--black); }
+
+/* Question Stage */
+.survey-stage {
+  flex: 1;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 100px 40px 60px;
+  min-height: 100vh;
+}
+.survey-stage.active { display: flex; }
+
+.q-wrap {
+  width: 100%;
+  max-width: 600px;
+  animation: fadeUp 0.5s ease forwards;
+}
+
+.q-label {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--blue);
+  margin-bottom: 16px;
+}
+
+.q-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(28px, 4vw, 42px);
+  font-weight: 400;
+  color: var(--black);
+  line-height: 1.2;
+  margin-bottom: 40px;
+}
+
+/* Text input */
+.q-input {
+  width: 100%;
+  border: none;
+  border-bottom: 2px solid var(--border);
+  background: transparent;
+  font-family: 'Mulish', sans-serif;
+  font-size: 18px;
+  font-weight: 300;
+  color: var(--black);
+  padding: 12px 0;
+  outline: none;
+  transition: border-color 0.2s;
+}
+.q-input:focus { border-color: var(--blue); }
+.q-input::placeholder { color: var(--gray-200); }
+
+/* MC options */
+.q-options { display: flex; flex-direction: column; gap: 10px; }
+
+.q-option {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: all 0.18s;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--gray-600);
+  background: var(--white);
+}
+.q-option:hover { border-color: var(--blue); color: var(--black); background: var(--blue-light); }
+.q-option.selected { border-color: var(--blue); color: var(--black); background: var(--blue-mid); font-weight: 500; }
+
+/* Dropdown */
+.q-dropdown {
+  width: 100%;
+  border: 1px solid var(--border);
+  background: var(--white);
+  font-family: 'Mulish', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  color: var(--black);
+  padding: 16px 20px;
+  outline: none;
+  cursor: pointer;
+  transition: border-color 0.18s;
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8' fill='none'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%239C9C96' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 20px center;
+  padding-right: 50px;
+}
+.q-dropdown:focus { border-color: var(--blue); }
+.q-dropdown option { font-weight: 400; padding: 8px; }
+.q-dropdown option[disabled] { color: var(--gray-200); }
+
+/* Multi-select hint */
+.q-multi-hint {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  color: var(--gray-400);
+  margin-bottom: 16px;
+  margin-top: -24px;
+}
+
+.q-opt-key {
+  width: 28px; height: 28px;
+  border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 11px;
+  font-weight: 700;
+  color: var(--gray-400);
+  flex-shrink: 0;
+  transition: all 0.18s;
+  font-family: 'Mulish', sans-serif;
+}
+.q-option:hover .q-opt-key,
+.q-option.selected .q-opt-key {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: var(--white);
+}
+
+/* Nav buttons */
+.q-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 40px;
+  padding-top: 32px;
+  border-top: 1px solid var(--border);
+}
+
+.q-next {
+  background: var(--black);
+  color: var(--white);
+  border: none;
+  padding: 13px 32px;
+  font-family: 'Mulish', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  transition: all 0.2s;
+}
+.q-next:hover { background: var(--blue); }
+.q-next:disabled { background: var(--gray-200); cursor: not-allowed; }
+
+.q-back {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gray-400);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: 'Mulish', sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+.q-back:hover { color: var(--black); }
+
+/* ══════════════════════════════
+   THANK YOU SCREEN
+══════════════════════════════ */
+#screen-thankyou {
+  align-items: center;
+  justify-content: center;
+  background: var(--off-white);
+  text-align: center;
+  padding: 80px 40px;
+}
+
+.ty-wrap { max-width: 520px; }
+
+.ty-mark {
+  width: 64px; height: 64px;
+  background: var(--blue-light);
+  border: 1px solid var(--blue-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 32px;
+  font-size: 24px;
+  animation: fadeUp 0.5s ease forwards;
+}
+
+.ty-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 6vw, 64px);
+  font-weight: 300;
+  color: var(--black);
+  margin-bottom: 16px;
+  animation: fadeUp 0.6s ease 0.1s both;
+}
+.ty-title strong { font-weight: 600; color: var(--blue); }
+
+.ty-body {
+  font-size: 15px;
+  font-weight: 300;
+  color: var(--gray-600);
+  line-height: 1.75;
+  margin-bottom: 40px;
+  animation: fadeUp 0.6s ease 0.2s both;
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.reveal {
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.in { opacity: 1; transform: none; }
+
+/* ── RESPONSIVE ── */
+@media (max-width: 768px) {
+  nav, .survey-nav-inner { padding: 16px 24px; }
+  .hero { padding: 120px 24px 0; }
+  .pain-section, .how-section, .cta-section { padding: 72px 24px; }
+  footer { padding: 28px 24px; flex-direction: column; gap: 10px; text-align: center; }
+  .pain-grid, .steps { grid-template-columns: 1fr; }
+  .hero-stats { gap: 32px; flex-wrap: wrap; }
+  .routing-cards { grid-template-columns: 1fr; }
+  .cta-inner { flex-direction: column; }
+  .survey-nav { padding: 0 24px; }
+  .survey-stage { padding: 90px 24px 40px; }
+  .snav-progress-wrap { max-width: 140px; margin: 0 20px; }
+}
+</style>
+</head>
+<body>
+
+<!-- GLOBAL NAV (landing only) -->
+<nav id="main-nav">
+  <div class="nav-logo" onclick="showScreen('screen-landing')">AXY<span>S</span></div>
+  <button class="nav-btn" onclick="showScreen('screen-routing')">Take the Survey</button>
+</nav>
+
+<!-- ══════════════════════════════════════════
+     SCREEN: LANDING
+══════════════════════════════════════════ -->
+<div id="screen-landing" class="screen active" style="flex-direction:column;">
+
+  <section class="hero">
+    <div class="hero-tag">Ontario Market Survey — 2025</div>
+    <h1>Your renewal is<br>costing you <em>more</em><br>than it <strong>should.</strong></h1>
+    <p class="hero-sub">
+      You're trusting <strong>one coordinator</strong> with a decision that moves your premium by tens of thousands of dollars. AXYS was built to eliminate that risk entirely.
+    </p>
+    <div class="hero-actions">
+      <button class="btn-dark" onclick="showScreen('screen-routing')">
+        Take the Free Survey
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <button class="btn-outline" onclick="document.getElementById('how-anchor').scrollIntoView({behavior:'smooth'})">
+        How AXYS works
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+    <hr class="hero-divider">
+    <div class="hero-stats">
+      <div>
+        <div class="stat-val">1<sup>×</sup></div>
+        <div class="stat-lbl">Coordinator / 100+ Drivers</div>
+      </div>
+      <div>
+        <div class="stat-val">300<sup>+</sup></div>
+        <div class="stat-lbl">Assets Managed Solo</div>
+      </div>
+      <div>
+        <div class="stat-val">0<sup>$</sup></div>
+        <div class="stat-lbl">Cost to Take the Survey</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="pain-section" id="how-anchor">
+    <div class="pain-inner">
+      <div class="section-eyebrow">The Problem</div>
+      <h2 class="section-heading reveal">Sound familiar?</h2>
+      <div class="pain-grid">
+        <div class="pain-card reveal">
+          <div class="pain-n">01</div>
+          <div class="pain-t">Your premium swings on one person's attention to detail</div>
+          <div class="pain-b">A missed document or misread CVOR can move your annual premium by more than that coordinator's salary. Every single year.</div>
+        </div>
+        <div class="pain-card reveal">
+          <div class="pain-n">02</div>
+          <div class="pain-t">Your team spends most of their day chasing paper</div>
+          <div class="pain-b">Scanning, filing, following up. Manual admin tasks consuming the majority of your office team's time. That time has a real dollar figure.</div>
+        </div>
+        <div class="pain-card reveal">
+          <div class="pain-n">03</div>
+          <div class="pain-t">Renewal season hits and nobody really knows where things stand</div>
+          <div class="pain-b">No real-time visibility on compliance, expiries, or risk score. Just a scramble — with brokers waiting and underwriters asking questions you should already have answers to.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how-section">
+    <div class="how-inner">
+      <div class="section-eyebrow">How It Works</div>
+      <h2 class="section-heading reveal">Three steps.<br>Renewal done right.</h2>
+      <div class="steps">
+        <div class="step reveal">
+          <div class="step-line"></div>
+          <div class="step-n">Step 01</div>
+          <div class="step-t">We Pull Your CVOR / USDOT / MC Record</div>
+          <div class="step-b">We run your last 2–3 years of operating history. You see exactly what your broker and underwriter will see — before they do.</div>
+        </div>
+        <div class="step reveal">
+          <div class="step-line"></div>
+          <div class="step-n">Step 02</div>
+          <div class="step-t">We Prepare Your Renewal Package</div>
+          <div class="step-b">Everything your broker needs, formatted the way underwriters want it. No scrambling. No back-and-forth. Presented clean.</div>
+        </div>
+        <div class="step reveal">
+          <div class="step-line"></div>
+          <div class="step-n">Step 03</div>
+          <div class="step-t">AXYS Keeps You Compliant Year-Round</div>
+          <div class="step-b">Scan. Upload. Click process. Your coordinator signs off at the endpoint. Everything else is handled automatically by AXYS.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="cta-inner">
+      <div class="cta-left">
+        <div class="cta-eyebrow">Free — No Commitment</div>
+        <h2 class="cta-heading">Two minutes.<br><strong>Real answers.</strong></h2>
+      </div>
+      <div class="cta-right">
+        <ul class="cta-perks">
+          <li>Takes under 2 minutes</li>
+          <li>Completely confidential</li>
+          <li>Free analysis on completion</li>
+        </ul>
+        <button class="btn-white" onclick="showScreen('screen-routing')">
+          Start the Survey
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-logo">AXYS</div>
+    <div class="footer-copy">© 2025 AXYS. Insurance Renewal & Self-Auditing Platform. Ontario, Canada.</div>
+  </footer>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN: ROUTING
+══════════════════════════════════════════ -->
+<div id="screen-routing" class="screen">
+  <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:80px 40px;">
+    <div class="routing-wrap">
+      <div class="routing-eyebrow">AXYS Market Survey — 2025</div>
+      <h2 class="routing-title">What best represents<br>your interests?</h2>
+      <p class="routing-sub">Select your role so we can show you the right questions.</p>
+
+      <div class="routing-cards">
+        <div class="routing-card" onclick="startSurvey('insurance')">
+          <span class="rc-icon">🏢</span>
+          <div class="rc-num">Option 01</div>
+          <div class="rc-title">Working in Insurance?</div>
+          <div class="rc-body">Brokers, underwriters, liability protection professionals, and commercial insurance specialists.</div>
+          <div class="rc-arrow">
+            Continue
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+        <div class="routing-card" onclick="startSurvey('carrier')">
+          <span class="rc-icon">🚛</span>
+          <div class="rc-num">Option 02</div>
+          <div class="rc-title">Transportation Company?</div>
+          <div class="rc-body">Carriers, fleet operators, owner-operators, and asset-based transportation businesses.</div>
+          <div class="rc-arrow">
+            Continue
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </div>
+        </div>
+      </div>
+
+      <button class="back-link" onclick="showScreen('screen-landing')">
+        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+        Back to main page
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN: SURVEY ENGINE
+══════════════════════════════════════════ -->
+<div id="screen-survey" class="screen" style="flex-direction:column;">
+
+  <!-- Survey Nav -->
+  <div class="survey-nav">
+    <div class="survey-nav-inner">
+      <button onclick="showScreen('screen-landing')" style="background:none;border:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:0;font-family:'Mulish',sans-serif;" title="Back to home">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--gray-600)" stroke-width="2"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H5a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+        <div class="snav-logo">AXY<span>S</span></div>
+      </button>
+      <div class="snav-progress-wrap">
+        <div class="snav-progress-label" id="progress-label">Question 1 of 7</div>
+        <div class="snav-progress-bar"><div class="snav-progress-fill" id="progress-fill" style="width:14%"></div></div>
+      </div>
+      <button class="snav-exit" onclick="showScreen('screen-routing')">
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        Exit
+      </button>
+    </div>
+  </div>
+
+  <!-- Survey stages injected dynamically -->
+  <div id="survey-questions" style="flex:1;"></div>
+
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN: STAY TUNED (USA)
+══════════════════════════════════════════ -->
+<div id="screen-staytuned" class="screen">
+  <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:80px 40px; background:var(--off-white);">
+    <div class="ty-wrap" style="text-align:center; max-width: 560px;">
+      <div class="ty-mark" style="background: var(--blue-light); border-color: var(--blue-mid); font-size:28px;">🇺🇸</div>
+      <h2 class="ty-title">Stay tuned — we'll<br>be in your <strong>state soon</strong> :)</h2>
+      <p class="ty-body">AXYS is currently launching across Canada first. We'll be expanding into the US market shortly, and we'd love to have you on board when we do. In the meantime, drop us your email and we'll notify you as soon as AXYS is available in your region.</p>
+      <input class="q-input" type="email" placeholder="your@email.com" style="max-width:320px; text-align:center; margin: 0 auto 28px; display:block;" id="usa-email">
+      <button class="btn-dark" onclick="saveUsaEmail()" style="margin:0 auto; display:inline-flex;">
+        Notify Me
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+      <div style="margin-top: 32px;">
+        <button class="back-link" onclick="showScreen('screen-landing')">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+          Back to home
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════════════════════════════
+     SCREEN: THANK YOU
+══════════════════════════════════════════ -->
+<div id="screen-thankyou" class="screen">
+  <div style="flex:1; display:flex; align-items:center; justify-content:center; padding:80px 40px;">
+    <div class="ty-wrap">
+      <div class="ty-mark">✓</div>
+      <h2 class="ty-title">You're <strong>all set.</strong></h2>
+      <p class="ty-body">Thank you for taking the time. A member of the AXYS team will be in touch shortly with your free analysis. Ontario operators will be contacted first.</p>
+      <button class="btn-dark" onclick="showScreen('screen-landing')" style="margin:0 auto; display:inline-flex;">
+        Back to AXYS
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ── Survey Data ──────────────────────────────────────────────────
+const surveys = {
+  insurance: [
+    {
+      type: 'dropdown',
+      label: 'Question 1 of 5',
+      question: 'Where are the majority of your clients based out of?',
+      key: 'location',
+      options: [
+        { group: 'Canada', items: [
+          { value: 'AB', label: 'AB — Alberta' },
+          { value: 'BC', label: 'BC — British Columbia' },
+          { value: 'MB', label: 'MB — Manitoba' },
+          { value: 'NB', label: 'NB — New Brunswick' },
+          { value: 'NL', label: 'NL — Newfoundland and Labrador' },
+          { value: 'NS', label: 'NS — Nova Scotia' },
+          { value: 'NT', label: 'NT — Northwest Territories' },
+          { value: 'NU', label: 'NU — Nunavut' },
+          { value: 'ON', label: 'ON — Ontario' },
+          { value: 'PE', label: 'PE — Prince Edward Island' },
+          { value: 'QC', label: 'QC — Quebec' },
+          { value: 'SK', label: 'SK — Saskatchewan' },
+          { value: 'YT', label: 'YT — Yukon' }
+        ]},
+        { group: 'United States', items: [
+          { value: 'USA', label: 'USA' }
+        ]}
+      ]
+    },
+    {
+      type: 'multi',
+      label: 'Question 2 of 5',
+      question: 'What industry sectors do your commercial clients primarily operate in? (Select all that apply)',
+      key: 'industries',
+      options: ['Transportation / Trucking', 'Construction', 'Manufacturing', 'Oil & Gas / Energy', 'Mixed / Multiple Industries']
+    },
+    {
+      type: 'mc',
+      label: 'Question 3 of 5',
+      question: 'How many commercial vehicle or fleet-dependent clients are currently in your book of business?',
+      key: 'booksize',
+      options: ['10', '25', '50', '100']
+    },
+    {
+      type: 'mc',
+      label: 'Question 4 of 5',
+      question: 'What is the average annual commercial insurance premium across your fleet/vehicle-dependent clients?',
+      key: 'premium',
+      options: ['Under $50K', '$50K – $150K', '$150K – $500K', '$500K – $1M', 'Over $1M']
+    },
+    {
+      type: 'mc',
+      label: 'Question 5 of 5',
+      question: 'Would a platform that automatically maintains your clients\' compliance records, flags expiries, and prepares renewal-ready files — reduce friction in your renewal process?',
+      key: 'closing',
+      options: ['Yes — this would significantly help', "Possibly — I'd want to see how it works", 'No — my current process is sufficient']
+    }
+  ],
+  carrier: [
+    {
+      type: 'text',
+      label: 'Question 1 of 7',
+      question: 'Where is your company based out of?',
+      placeholder: 'City / Province / Region',
+      key: 'location'
+    },
+    {
+      type: 'text',
+      label: 'Question 2 of 7',
+      question: 'What regions do you operate in?',
+      placeholder: 'e.g. Ontario only, cross-border, national',
+      key: 'regions'
+    },
+    {
+      type: 'mc',
+      label: 'Question 3 of 7',
+      question: 'How many drivers do you currently have?',
+      key: 'drivers',
+      options: ['1–10', '11–25', '26–50', '51–100', '100+']
+    },
+    {
+      type: 'mc',
+      label: 'Question 4 of 7',
+      question: 'How many pieces of equipment are currently insured?',
+      key: 'equipment',
+      options: ['1–10 (Trucks / Trailers)', '11–25', '26–50', '51–100', '100+']
+    },
+    {
+      type: 'text',
+      label: 'Question 5 of 7',
+      question: 'Who is your current insurance provider?',
+      placeholder: 'Insurance provider name',
+      key: 'insurer'
+    },
+    {
+      type: 'mc',
+      label: 'Question 6 of 7',
+      question: 'What is your approximate annual insurance premium?',
+      key: 'premium',
+      options: ['Under $50,000', '$50,000 – $150,000', '$150,000 – $500,000', '$500,000 – $1,000,000', 'Over $1,000,000']
+    },
+    {
+      type: 'mc',
+      label: 'Question 7 of 7',
+      question: 'Do you feel there is a need to reduce the annual insurance premium you are currently paying?',
+      key: 'closing',
+      options: ['Yes — I want to reduce my premium', 'No — I\'m satisfied with my current setup', "I'm not sure — I'd like to learn more"]
+    }
+  ]
+};
+
+// ── State ─────────────────────────────────────────────────────────
+let currentSurvey = null;
+let currentQ = 0;
+let answers = {};
+
+// ── Screen Management ─────────────────────────────────────────────
+function showScreen(id) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo({ top: 0, behavior: 'instant' });
+
+  const mainNav = document.getElementById('main-nav');
+  mainNav.style.display = (id === 'screen-landing') ? 'flex' : 'none';
+
+  // Re-trigger reveals
+  setTimeout(() => {
+    document.querySelectorAll('.reveal').forEach(el => {
+      const r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight) el.classList.add('in');
+    });
+  }, 80);
+}
+
+// ── Start Survey ──────────────────────────────────────────────────
+function startSurvey(type) {
+  currentSurvey = surveys[type];
+  currentQ = 0;
+  answers = {};
+  renderQuestion(0);
+  showScreen('screen-survey');
+}
+
+// ── Render Question ───────────────────────────────────────────────
+function renderQuestion(index) {
+  const q = currentSurvey[index];
+  const total = currentSurvey.length;
+  const pct = Math.round(((index + 1) / total) * 100);
+
+  document.getElementById('progress-label').textContent = `Question ${index + 1} of ${total}`;
+  document.getElementById('progress-fill').style.width = pct + '%';
+
+  const keys = ['A','B','C','D','E','F'];
+
+  let inputHtml = '';
+  if (q.type === 'text') {
+    inputHtml = `<input class="q-input" type="text" placeholder="${q.placeholder}" id="q-input-field" value="${answers[q.key] || ''}" oninput="answers['${q.key}'] = this.value">`;
+  } else if (q.type === 'dropdown') {
+    let optsHtml = `<option value="" disabled ${!answers[q.key] ? 'selected' : ''}>Select a location...</option>`;
+    q.options.forEach(group => {
+      optsHtml += `<optgroup label="${group.group}">`;
+      group.items.forEach(item => {
+        const sel = answers[q.key] === item.value ? 'selected' : '';
+        optsHtml += `<option value="${item.value}" ${sel}>${item.label}</option>`;
+      });
+      optsHtml += `</optgroup>`;
+    });
+    inputHtml = `<select class="q-dropdown" id="q-dropdown-field" onchange="answers['${q.key}'] = this.value">${optsHtml}</select>`;
+  } else if (q.type === 'multi') {
+    const selected = answers[q.key] || [];
+    inputHtml = `<div class="q-multi-hint">Select all that apply</div><div class="q-options">` +
+      q.options.map((opt, i) => `
+        <div class="q-option ${selected.includes(opt) ? 'selected' : ''}"
+          onclick="toggleMultiOption(this, '${q.key}', '${opt.replace(/'/g,"\\'")}')">
+          <div class="q-opt-key">${keys[i]}</div>
+          ${opt}
+        </div>`).join('') +
+      `</div>`;
+  } else {
+    inputHtml = `<div class="q-options">` +
+      q.options.map((opt, i) => `
+        <div class="q-option ${answers[q.key] === opt ? 'selected' : ''}"
+          onclick="selectOption(this, '${q.key}', '${opt.replace(/'/g,"\\'")}')">
+          <div class="q-opt-key">${keys[i]}</div>
+          ${opt}
+        </div>`).join('') +
+      `</div>`;
+  }
+
+  const isFirst = index === 0;
+  const isLast = index === total - 1;
+
+  const html = `
+    <div class="survey-stage active" id="stage-${index}">
+      <div class="q-wrap">
+        <div class="q-label">${q.label}</div>
+        <div class="q-text">${q.question}</div>
+        ${inputHtml}
+        <div class="q-nav">
+          ${isFirst
+            ? `<button class="q-back" onclick="showScreen('screen-routing')">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+                Back
+               </button>`
+            : `<button class="q-back" onclick="goBack()">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>
+                Back
+               </button>`
+          }
+          <button class="q-next" onclick="goNext()" id="q-next-btn">
+            ${isLast ? 'Submit Survey' : 'Continue'}
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>`;
+
+  document.getElementById('survey-questions').innerHTML = html;
+
+  // Focus text input
+  if (q.type === 'text') {
+    setTimeout(() => {
+      const f = document.getElementById('q-input-field');
+      if (f) f.focus();
+    }, 100);
+  }
+}
+
+function selectOption(el, key, val) {
+  el.parentElement.querySelectorAll('.q-option').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  answers[key] = val;
+}
+
+function toggleMultiOption(el, key, val) {
+  if (!answers[key]) answers[key] = [];
+  const idx = answers[key].indexOf(val);
+  if (idx > -1) {
+    answers[key].splice(idx, 1);
+    el.classList.remove('selected');
+  } else {
+    answers[key].push(val);
+    el.classList.add('selected');
+  }
+}
+
+function goNext() {
+  const q = currentSurvey[currentQ];
+  if (q.type === 'text') {
+    const f = document.getElementById('q-input-field');
+    if (f) answers[q.key] = f.value;
+  }
+  if (q.type === 'dropdown') {
+    const f = document.getElementById('q-dropdown-field');
+    if (f) answers[q.key] = f.value;
+    // USA redirect
+    if (answers[q.key] === 'USA') {
+      showScreen('screen-staytuned');
+      return;
+    }
+  }
+  if (currentQ < currentSurvey.length - 1) {
+    currentQ++;
+    renderQuestion(currentQ);
+  } else {
+    showScreen('screen-thankyou');
+  }
+}
+
+function goBack() {
+  if (currentQ > 0) {
+    currentQ--;
+    renderQuestion(currentQ);
+  }
+}
+
+// ── Scroll Reveal ─────────────────────────────────────────────────
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); observer.unobserve(e.target); } });
+}, { threshold: 0.12 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+function saveUsaEmail() {
+  const email = document.getElementById('usa-email').value;
+  if (email && email.includes('@')) {
+    answers.usaEmail = email;
+    showScreen('screen-thankyou');
+  } else {
+    alert('Please enter a valid email address.');
+  }
+}
+
+// Enter key advances
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter' && document.getElementById('screen-survey').classList.contains('active')) goNext();
+});
+</script>
+</body>
+</html>
